@@ -192,6 +192,10 @@ Die Postgres Datenbank lässt dann sich per '\c postgres' auswählen.
 	gpg --armor --export KEY_ID > key.asc
 	gpg --delete-keys KEY_ID
 
+oder kürzer:
+
+    cat key.gpg | gpg --enarmor | sed 's|ARMORED FILE|MESSAGE|' > key.asc
+
 ### Key(s) von speziellem Keyserver abholen und in separatem Keyring speichern
 
 	gpg --no-default-keyring --keyring gnupg-ring:/tmp/onlyoffice.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys CB2DE8E5
