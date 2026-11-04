@@ -86,8 +86,35 @@ Die Keywords der Release-Patterns lauten:
     n or codename
     oder einen Hostnamen vermittels *site*
 
-Um obige Parameter zu ermitteln sind die Dateien unterhalb von /var/lib/apt/lists/HOSTNAME_*_InRelease relevant. Der bfehl 
+Um obige Parameter zu ermitteln sind die Dateien unterhalb von /var/lib/apt/lists/HOSTNAME_*_InRelease relevant. 
 
+#### Unattended Upgrades mehrfach täglich ausführen
+
+    systemctl list-timers 'apt-daily*' --all
+    
+    systemctl edit apt-daily.timer
+    
+        [Timer]
+        OnCalendar=
+        OnCalendar=*-*-* 00,06,12,18:00
+        RandomizedDelaySec=30m
+
+    systemctl edit apt-daily-upgrade.timer
+
+        [Timer]
+        OnCalendar=
+        OnCalendar=*-*-* 00,06,12,18:00
+        RandomizedDelaySec=1h
+    
+    systemctl daemon-reload
+    systemctl restart apt-daily.timer
+    systemctl restart apt-daily-upgrade.timer
+
+In /etc/apt/apt.conf.d/20auto-upgrades die Zeilen anpassen zu:
+        
+        APT::Periodic::Update-Package-Lists "always";
+        APT::Periodic::Unattended-Upgrade "always";
+    
 #### Manuell installierte Pakete anzeigen
 
 	apt-mark showmanual		
