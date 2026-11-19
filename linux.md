@@ -353,6 +353,9 @@ echo 1 > /proc/sys/net/ipv4/ip_forward
 
 	systemctl restart apache2 
 
+#### Service erzeugen
+
+	systemctl edit --full --force mein-dienst.service
 
 # Conntrack
 
