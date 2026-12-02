@@ -357,6 +357,29 @@ echo 1 > /proc/sys/net/ipv4/ip_forward
 
 	systemctl edit --full --force mein-dienst.service
 
+
+# systemd-run
+
+#### Einen Prozess starten der maximal 66% CPU nutzt
+
+    systemd-run --user --scope --unit=UNIT1 -p CPUQuota=66% ./process
+ 
+#### Mehrere Prozesse starten, die sich die zugewiese CPU-Last gleichmässig aufteilen
+
+    systemd-run --user --scope --slice=SLICE--unit=UNIT1 ./process1
+    systemd-run --user --scope --slice=SLICE--unit=UNIT2 ./process2
+
+    systemctl --user set-property SLICE.slice CPUQuota=100%
+
+#### Slice-Property unsetten
+
+    systemctl --user set-property SLICE.slice CPUQuota=
+
+#### Slice-Properties anzeigen
+
+    systemctl --user show SLICE.slice
+
+
 # Conntrack
 
 #### Alle Netzwerkverbindungen entfernen, die halboffen sind
