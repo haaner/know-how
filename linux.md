@@ -133,6 +133,16 @@ In /etc/apt/apt.conf.d/20auto-upgrades die Zeilen anpassen zu:
 	
 	find /etc \( -iname '*-' -o -iname '*~' -o -iname '*.bak' -o -iname '*.old' -o -iname '*.ucf-*' -o -iname '*.dpkg-*' -o -iname '*.distUpgrade' \) -exec rm '{}' +
 
+
+# Bash
+
+#### History während laufender Session deaktivieren
+
+    set +o history
+
+Ein nachgeschaltetes "history -c" ist leider nicht immer wirkungsvoll!
+
+
 # Disk 
 
 #### Block-Devices inklusive Größen und RAID-Gruppierung auflisten
